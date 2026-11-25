@@ -600,6 +600,8 @@
           <li><b>Sobota zjazdu V (gr. II):</b> nowe zajęcia — <b class="chg-new">Psychologia kliniczna — wykład</b> 11.30 i 15.15 (dr E. Michałowska) oraz <b class="chg-new">Wsparcie rodzin dziecka z SPE — wykład</b> 13.30 (dr H. Pietrzak). Filozofia 8.00/9.45 i Pedkorekcyjna 17.00/18.45 pozostają. Usunięto wpisy bez potwierdzenia w dokumencie gr. II (Projektowanie — wykład, Seminarium).</li>
           <li><b>Niedziela zjazdu V (gr. II):</b> nowe zajęcia — <b class="chg-new">Wsparcie — ćwiczenia</b> 8.15 (mgr K. Bulak), <b class="chg-new">Pedagogika korekcyjna — ćwiczenia</b> 9.45 (mgr M. Ochnio), <b class="chg-new">Psychologia kliniczna — ćwiczenia</b> 13.30 i 15.15 (mgr H. Ptasińska), <b class="chg-new">Teoretyczne podstawy — ćwiczenia</b> 17.00 (mgr K. Pachucka). Lektorat — bez zmian. Usunięto ze zjazdu V Metodykę i Projektowanie — ćwiczenia (brak w dokumencie gr. II; pozostają w kolejnych zjazdach).</li>
           <li><b>Nowe przedmioty</b> w zakładce Zaliczenia (Psychologia kliniczna, Wsparcie rodzin SPE, Teoretyczne podstawy) — forma zaliczenia do ustalenia.</li>
+          <li><b>Zjazd IV (14–15.11) odbył się</b> — kolumna wyciszona i domyślnie zwinięta („Z4 +").</li>
+          <li><b>Lokalizacja zjazdu V — niedziela:</b> zajęcia stacjonarne w <b class="chg-new">L.O. nr 17, ul. Elektoralna 5/7</b> (to samo liceum co zjazd II); numer sali niepodany w dokumencie. Karty z chipem „LO".</li>
         </ul>
       </div>
       <div class="chg-group">
@@ -749,6 +751,7 @@
         <li><b>Sobota:</b> wszystkie zajęcia w formule <b>online</b>.</li>
         <li><b>Niedziela:</b> zajęcia stacjonarne — <b>Pedagogium, ul. Marszałkowska 115</b>.</li>
         <li><b>Cały zjazd IV (niedziela 15.11)</b> odbywa się w <b>WSZ — Siedmiogrodzka 3A, 01-204 Warszawa</b>; zajęcia z chipem „aula A" (Lektorat, część Metodyki — ćwiczenia) są w auli A tego budynku.</li>
+        <li><b>Niedziela zjazdu V (29.11)</b> odbywa się w <b>L.O. nr 17, ul. Elektoralna 5/7</b> (to samo liceum co na zjeździe II — karty z chipem „LO"). Numer sali nie jest podany w dokumencie grupy II.</li>
         <li><b>Historia:</b> niedziela zjazdu III (8.11) odbyła się w formule <b>online (MS Teams)</b>.</li>
       </ul>
     </div>
@@ -823,7 +826,7 @@ const ZJAZDY = [
 const SESJA = "06–07.02.2027";
 
 /* zjazdy już odbyte — wszystkie karty w tych kolumnach są wyciszone */
-const PAST_ZJ = new Set([1, 2, 3]);
+const PAST_ZJ = new Set([1, 2, 3, 4]);
 /* sobotnie części odbytych zjazdów — niedzielna część pozostaje aktywna */
 const PAST_SOB_ZJ = new Set([]);
 /* niedzielne zjazdy przeniesione do trybu online (zamiast sali 11) */
@@ -852,7 +855,8 @@ const SLOTS = {
 const SALA_NDZ = "Pedagogium, ul. Marszałkowska 115";
 const AULA_A = "aula A, ul. Siedmiogrodzka 3A (WSZ)";
 /* całe niedziele z niestandardowym adresem (np. zjazd 4 w WSZ) */
-const SALA_NDZ_ALT = { 4: "WSZ — Szkoła Wyższa, Siedmiogrodzka 3A" };
+const SALA_NDZ_ALT = { 4: "WSZ — Szkoła Wyższa, Siedmiogrodzka 3A", 5: "L.O. nr 17, ul. Elektoralna 5/7" };
+const NDZ_CHIP = { 5: "LO" };
 
 // short display titles keep cells readable; full title in tooltip
 const CLASSES = {
@@ -1011,7 +1015,7 @@ function buildTable(day, tableId) {
           <div class="cls ${c.cls}${isPast ? " past" : ""}${exempt ? " exempt" : ""}" title="${esc(c.full)} — ${c.form}${hrsLabel ? ", " + hrsLabel : ""} — ${c.lect}${c.star ? " · *" : ""}${c.note ? " · " + esc(c.note) : ""}${grp ? " · grupa " + grp : ""}${day === "niedziela" ? (isOnline ? " · online (MS Teams)" : " · " + (c.loc === "aulaA" ? AULA_A : (SALA_NDZ_ALT[z.n] || SALA_NDZ))) : ""}${isPast ? " · " + badge : ""}${exempt ? " · Marek — zaliczone" : ""}">
             <div class="t">${esc(c.title)}${c.star ? ' <span class="star">*</span>' : ""}${isPast ? ` <span class="done${notHeld ? " nh" : ""}">· ${badge}</span>` : ""}${exempt ? ' <span class="done ex">· Marek — zaliczone</span>' : ""}</div>
             <div class="meta">
-              <span class="fchip ${FORM_CLASS[c.form]}">${FORM_LABEL[c.form]}</span>${isOnline ? '<span class="fchip f-online">online</span>' : ""}${c.loc === "aulaA" ? '<span class="fchip f-aula">aula A</span>' : ""}${grp ? `<span class="fchip f-g${grp}">gr. ${grp}</span>` : ""}
+              <span class="fchip ${FORM_CLASS[c.form]}">${FORM_LABEL[c.form]}</span>${isOnline ? '<span class="fchip f-online">online</span>' : ""}${c.loc === "aulaA" ? '<span class="fchip f-aula">aula A</span>' : ""}${day === "niedziela" && NDZ_CHIP[z.n] ? `<span class="fchip f-aula">${NDZ_CHIP[z.n]}</span>` : ""}${grp ? `<span class="fchip f-g${grp}">gr. ${grp}</span>` : ""}
               <span class="lect">${esc(c.lect)}</span>
             </div>
             ${hrsLabel ? `<div class="hrs">${hrsLabel}</div>` : ""}
