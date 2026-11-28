@@ -590,9 +590,15 @@
     <h2 class="panel-title">Zmiany w planie</h2>
     <div class="chg-stamp">
       <span class="ver">Wersja ujednolicona</span>
-      <span>Aktualizacja: <b>25.11.2026</b> — podział roku na grupy I/II od zjazdu V; Marek — grupa II.</span>
+      <span>Aktualizacja: <b>28.11.2026</b> — zaliczenia dla Wsparcia rodzin dziecka z SPE (kolokwium + plan wsparcia).</span>
     </div>
     <div class="changes">
+      <div class="chg-group">
+        <h3><span class="cbadge" style="background:#be185d"></span>Aktualizacja — 28.11.2026</h3>
+        <ul>
+          <li><b>Zaliczenia — Wsparcie rodzin dziecka z SPE:</b> <b>wykład</b> — kolokwium zaliczeniowe (zaliczenie z oceną; warunek ≥60% punktów + obecność; skala 3,0 = 60–69% … 5,0 = 90–100%). <b>Ćwiczenia</b> — praca indywidualna „Plan wsparcia rodziny" na podstawie opisu przypadku (100 pkt: analiza 20, cele 20, dobór działań 25, instytucje 10, monitorowanie 15, forma 10; punkty → procenty → ocena wg tej samej skali).</li>
+        </ul>
+      </div>
       <div class="chg-group">
         <h3><span class="cbadge" style="background:#6366f1"></span>Aktualizacja — 25.11.2026 (podział na grupy)</h3>
         <ul>
@@ -941,8 +947,10 @@ const SUBJECTS = [
   { name: "Pedagogika korekcyjna i zaawansowana praca z uczniem ze specjalnymi potrzebami — ćwiczenia", form: "ćwiczenia", hrs: "18 godz.", ects: "2 ECTS · ZzO", lect: "mgr D. Dziaduś · mgr M. Ochnio (gr. II)", cls: "s-pedkorekcyjna", zal: "tba" },
   { name: "Psychologia kliniczna — wykład", form: "wykład", hrs: "", ects: "", lect: "dr E. Michałowska", cls: "s-psychklin", zal: "tba" },
   { name: "Psychologia kliniczna — ćwiczenia", form: "ćwiczenia", hrs: "", ects: "", lect: "mgr H. Ptasińska", cls: "s-psychklin", zal: "tba" },
-  { name: "Wsparcie rodzin dziecka z SPE — wykład", form: "wykład", hrs: "", ects: "", lect: "dr H. Pietrzak", cls: "s-wsparcie", zal: "tba" },
-  { name: "Wsparcie rodzin dziecka z SPE — ćwiczenia", form: "ćwiczenia", hrs: "", ects: "", lect: "mgr K. Bulak", cls: "s-wsparcie", zal: "tba" },
+  { name: "Wsparcie rodzin dziecka z SPE — wykład", form: "wykład", hrs: "", ects: "", lect: "dr H. Pietrzak", cls: "s-wsparcie", zal: "test", zalText: "Kolokwium",
+    zalDet: `Zaliczenie z oceną — <b>kolokwium zaliczeniowe</b>: warunek to ≥60% możliwych punktów + obecność zgodnie z Regulaminem.<br><b>Skala:</b> 3,0 = 60–69% · 3,5 = 70–74% · 4,0 = 75–84% · 4,5 = 85–89% · 5,0 = 90–100%` },
+  { name: "Wsparcie rodzin dziecka z SPE — ćwiczenia", form: "ćwiczenia", hrs: "", ects: "", lect: "mgr K. Bulak", cls: "s-wsparcie", zal: "praca", zalText: "Plan wsparcia",
+    zalDet: `<b>Praca indywidualna:</b> plan wsparcia rodziny wychowującej dziecko ze SPE na podstawie opisu przypadku od prowadzącego.<br><b>Punktacja (100 pkt):</b> analiza sytuacji rodziny 20 · cele wsparcia 20 · dobór działań (pedagogiczne/psychoedukacyjne/środowiskowe) 25 · instytucje i specjaliści 10 · monitorowanie i ewaluacja 15 · poprawność i forma 10.<br>Punkty → procenty → oceny wg skali jak przy wykładzie (≥60% = 3,0).` },
   { name: "Teoretyczne podstawy pracy opiekuńczo-wychowawczej z terapią pedagogiczną — ćwiczenia", form: "ćwiczenia", hrs: "", ects: "", lect: "mgr K. Pachucka", cls: "s-teorpodstawy", zal: "tba" },
   { name: "Lektorat", form: "lektorat", hrs: "18 godz.", ects: "2 ECTS · E", lect: "mgr J. Karaszewska", cls: "s-lektorat", zal: "egzamin", zalText: "Egzamin",
     zalNote: "Marek — zaliczone",
