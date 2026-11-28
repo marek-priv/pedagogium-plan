@@ -590,12 +590,13 @@
     <h2 class="panel-title">Zmiany w planie</h2>
     <div class="chg-stamp">
       <span class="ver">Wersja ujednolicona</span>
-      <span>Aktualizacja: <b>28.11.2026</b> — zaliczenia dla Wsparcia rodzin dziecka z SPE (kolokwium + plan wsparcia).</span>
+      <span>Aktualizacja: <b>28.11.2026</b> — sala nr 12 dla zjazdu V (zaktualizowany dokument gr. II); zaliczenia Wsparcia rodzin SPE.</span>
     </div>
     <div class="changes">
       <div class="chg-group">
         <h3><span class="cbadge" style="background:#be185d"></span>Aktualizacja — 28.11.2026</h3>
         <ul>
+          <li><b>Zjazd V — sala nr 12:</b> zaktualizowany dokument grupy II podaje <b class="chg-new">salę nr 12</b> dla <b>wszystkich</b> zajęć niedzielnych zjazdu V (29.11) w <b>L.O. nr 17 im. A. Frycza Modrzejewskiego, Elektoralna 5/7</b> — w tooltipach kart. Lektorat na zjeździe V odbywa się w sali 12, nie w auli A (chip „aula A" wyłączony tylko dla tego zjazdu). Pozostała siatka grupy II bez zmian (zweryfikowano komórka po komórce — pełna zgodność z docx).</li>
           <li><b>Zaliczenia — Wsparcie rodzin dziecka z SPE:</b> <b>wykład</b> — kolokwium zaliczeniowe (zaliczenie z oceną; warunek ≥60% punktów + obecność; skala 3,0 = 60–69% … 5,0 = 90–100%). <b>Ćwiczenia</b> — praca indywidualna „Plan wsparcia rodziny" na podstawie opisu przypadku (100 pkt: analiza 20, cele 20, dobór działań 25, instytucje 10, monitorowanie 15, forma 10; punkty → procenty → ocena wg tej samej skali).</li>
         </ul>
       </div>
@@ -757,7 +758,7 @@
         <li><b>Sobota:</b> wszystkie zajęcia w formule <b>online</b>.</li>
         <li><b>Niedziela:</b> zajęcia stacjonarne — <b>Pedagogium, ul. Marszałkowska 115</b>.</li>
         <li><b>Cały zjazd IV (niedziela 15.11)</b> odbywa się w <b>WSZ — Siedmiogrodzka 3A, 01-204 Warszawa</b>; zajęcia z chipem „aula A" (Lektorat, część Metodyki — ćwiczenia) są w auli A tego budynku.</li>
-        <li><b>Niedziela zjazdu V (29.11)</b> odbywa się w <b>L.O. nr 17, ul. Elektoralna 5/7</b> (to samo liceum co na zjeździe II — karty z chipem „LO"). Numer sali nie jest podany w dokumencie grupy II.</li>
+        <li><b>Niedziela zjazdu V (29.11)</b> odbywa się w <b>L.O. nr 17 im. A. Frycza Modrzejewskiego, ul. Elektoralna 5/7</b> — wszystkie zajęcia w <b>sali nr 12</b> (to samo liceum co na zjeździe II — karty z chipem „LO").</li>
         <li><b>Historia:</b> niedziela zjazdu III (8.11) odbyła się w formule <b>online (MS Teams)</b>.</li>
       </ul>
     </div>
@@ -861,7 +862,7 @@ const SLOTS = {
 const SALA_NDZ = "Pedagogium, ul. Marszałkowska 115";
 const AULA_A = "aula A, ul. Siedmiogrodzka 3A (WSZ)";
 /* całe niedziele z niestandardowym adresem (np. zjazd 4 w WSZ) */
-const SALA_NDZ_ALT = { 4: "WSZ — Szkoła Wyższa, Siedmiogrodzka 3A", 5: "L.O. nr 17, ul. Elektoralna 5/7" };
+const SALA_NDZ_ALT = { 4: "WSZ — Szkoła Wyższa, Siedmiogrodzka 3A", 5: "L.O. nr 17 im. A. Frycza Modrzejewskiego, ul. Elektoralna 5/7 — sala nr 12" };
 const NDZ_CHIP = { 5: "LO" };
 
 // short display titles keep cells readable; full title in tooltip
@@ -910,7 +911,7 @@ const CLASSES = {
     { slot: 1, title: "Projektowanie i ewaluacja programów", full: "Projektowanie i ewaluacja indywidualnych programów terapeutyczno-edukacyjnych", form: "ćwiczenia", hrs: "18 godz. · 2 ECTS", ects: "ZzO", lect: "mgr K. Bulak", cls: "s-projektowanie", zj: [6,7,8,9] },
     { slot: 1, title: "Pedagogika korekcyjna", full: "Pedagogika korekcyjna i zaawansowana praca z uczniem ze specjalnymi potrzebami — ćwiczenia", form: "ćwiczenia", hrs: "18 godz. · 2 ECTS", ects: "ZzO", lect: "mgr M. Ochnio", cls: "s-pedkorekcyjna", zj: [5], grp2Zj: [5] },
     { slot: 1, title: "Metodyka pracy opiekuńczo-wychowawczej", full: "Metodyka pracy opiekuńczo-wychowawczej z dzieckiem i rodziną", form: "ćwiczenia", hrs: "18 godz. · 2 ECTS", ects: "ZzO", lect: "mgr K. Pachucka", cls: "s-metodyka", zj: [4], loc: "aulaA" },
-    { slot: 2, title: "Lektorat", full: "Lektorat", form: "lektorat", hrs: "18 godz. · 2 ECTS", ects: "E", lect: "mgr J. Karaszewska", cls: "s-lektorat", zj: [2,3,4,5,6,7], notHeldZj: [2], exemptZj: [4,5,6,7], loc: "aulaA" },
+    { slot: 2, title: "Lektorat", full: "Lektorat", form: "lektorat", hrs: "18 godz. · 2 ECTS", ects: "E", lect: "mgr J. Karaszewska", cls: "s-lektorat", zj: [2,3,4,5,6,7], notHeldZj: [2], exemptZj: [4,5,6,7], loc: "aulaA", locSkipZj: [5] },
     { slot: 2, title: "Pedagogika korekcyjna", full: "Pedagogika korekcyjna i zaawansowana praca z uczniem ze specjalnymi potrzebami", form: "ćwiczenia", hrs: "18 godz. · 2 ECTS", ects: "ZzO", lect: "mgr D. Dziaduś", cls: "s-pedkorekcyjna", zj: [8,9] },
     { slot: 3, title: "Lektorat", full: "Lektorat", form: "lektorat", hrs: "18 godz. · 2 ECTS", ects: "E", lect: "mgr J. Karaszewska", cls: "s-lektorat", zj: [2,3,4], notHeldZj: [2], exemptZj: [4], loc: "aulaA" },
     { slot: 3, title: "Pedagogika korekcyjna", full: "Pedagogika korekcyjna i zaawansowana praca z uczniem ze specjalnymi potrzebami", form: "ćwiczenia", hrs: "18 godz. · 2 ECTS", ects: "ZzO", lect: "mgr D. Dziaduś", cls: "s-pedkorekcyjna", zj: [8,9] },
@@ -1019,11 +1020,12 @@ function buildTable(day, tableId) {
           const isOnline = day === "niedziela" && ONLINE_NDZ_ZJ.has(z.n);
           const exempt = (c.exemptZj || []).includes(z.n);
           const grp = (c.grp2Zj || []).includes(z.n) ? 2 : (c.grp1Zj || []).includes(z.n) ? 1 : 0;
+          const aulaHere = c.loc === "aulaA" && !(c.locSkipZj || []).includes(z.n);
           return `
-          <div class="cls ${c.cls}${isPast ? " past" : ""}${exempt ? " exempt" : ""}" title="${esc(c.full)} — ${c.form}${hrsLabel ? ", " + hrsLabel : ""} — ${c.lect}${c.star ? " · *" : ""}${c.note ? " · " + esc(c.note) : ""}${grp ? " · grupa " + grp : ""}${day === "niedziela" ? (isOnline ? " · online (MS Teams)" : " · " + (c.loc === "aulaA" ? AULA_A : (SALA_NDZ_ALT[z.n] || SALA_NDZ))) : ""}${isPast ? " · " + badge : ""}${exempt ? " · Marek — zaliczone" : ""}">
+          <div class="cls ${c.cls}${isPast ? " past" : ""}${exempt ? " exempt" : ""}" title="${esc(c.full)} — ${c.form}${hrsLabel ? ", " + hrsLabel : ""} — ${c.lect}${c.star ? " · *" : ""}${c.note ? " · " + esc(c.note) : ""}${grp ? " · grupa " + grp : ""}${day === "niedziela" ? (isOnline ? " · online (MS Teams)" : " · " + (aulaHere ? AULA_A : (SALA_NDZ_ALT[z.n] || SALA_NDZ))) : ""}${isPast ? " · " + badge : ""}${exempt ? " · Marek — zaliczone" : ""}">
             <div class="t">${esc(c.title)}${c.star ? ' <span class="star">*</span>' : ""}${isPast ? ` <span class="done${notHeld ? " nh" : ""}">· ${badge}</span>` : ""}${exempt ? ' <span class="done ex">· Marek — zaliczone</span>' : ""}</div>
             <div class="meta">
-              <span class="fchip ${FORM_CLASS[c.form]}">${FORM_LABEL[c.form]}</span>${isOnline ? '<span class="fchip f-online">online</span>' : ""}${c.loc === "aulaA" ? '<span class="fchip f-aula">aula A</span>' : ""}${day === "niedziela" && NDZ_CHIP[z.n] ? `<span class="fchip f-aula">${NDZ_CHIP[z.n]}</span>` : ""}${grp ? `<span class="fchip f-g${grp}">gr. ${grp}</span>` : ""}
+              <span class="fchip ${FORM_CLASS[c.form]}">${FORM_LABEL[c.form]}</span>${isOnline ? '<span class="fchip f-online">online</span>' : ""}${aulaHere ? '<span class="fchip f-aula">aula A</span>' : ""}${day === "niedziela" && NDZ_CHIP[z.n] ? `<span class="fchip f-aula">${NDZ_CHIP[z.n]}</span>` : ""}${grp ? `<span class="fchip f-g${grp}">gr. ${grp}</span>` : ""}
               <span class="lect">${esc(c.lect)}</span>
             </div>
             ${hrsLabel ? `<div class="hrs">${hrsLabel}</div>` : ""}
