@@ -590,9 +590,15 @@
     <h2 class="panel-title">Zmiany w planie</h2>
     <div class="chg-stamp">
       <span class="ver">Wersja ujednolicona</span>
-      <span>Aktualizacja: <b>28.11.2026</b> — sala nr 12 dla zjazdu V (zaktualizowany dokument gr. II); zaliczenia Wsparcia rodzin SPE.</span>
+      <span>Aktualizacja: <b>30.11.2026</b> — zaliczenia po zjeździe V (Psychklin wykład, Teoretyczne podstawy, Pedkorekcyjna ćw).</span>
     </div>
     <div class="changes">
+      <div class="chg-group">
+        <h3><span class="cbadge" style="background:#0ea5e9"></span>Aktualizacja — 30.11.2026</h3>
+        <ul>
+          <li><b>Zaliczenia — po zjeździe V:</b> <b>Psychologia kliniczna — wykład</b> (dr E. Michałowska) — praca do napisania; <b>Teoretyczne podstawy — ćwiczenia</b> (mgr K. Pachucka) — praca na zaliczenie w grupach; <b>Pedagogika korekcyjna — ćwiczenia</b> (gr. II, mgr M. Ochnio) — zaliczenie na kartach pracy (jak na Diagnozie u tej samej prowadzącej).</li>
+        </ul>
+      </div>
       <div class="chg-group">
         <h3><span class="cbadge" style="background:#be185d"></span>Aktualizacja — 28.11.2026</h3>
         <ul>
@@ -945,14 +951,17 @@ const SUBJECTS = [
     zalDet: `Zaliczenie na podstawie pracy w grupach na kartach pracy podczas ćwiczeń.` },
   { name: "Pedagogika korekcyjna i zaawansowana praca z uczniem ze specjalnymi potrzebami — wykład", form: "wykład", hrs: "18 godz.", ects: "2 ECTS · E", lect: "dr hab. M. Dycht", cls: "s-pedkorekcyjna", zal: "test", zalText: "Test",
     zalDet: `<b>Termin:</b> 30.01.2027 · <b>forma:</b> test — 20 pytań testowych przez MS Teams (link, bez logowania) · <b>czas:</b> 1.5 h` },
-  { name: "Pedagogika korekcyjna i zaawansowana praca z uczniem ze specjalnymi potrzebami — ćwiczenia", form: "ćwiczenia", hrs: "18 godz.", ects: "2 ECTS · ZzO", lect: "mgr D. Dziaduś · mgr M. Ochnio (gr. II)", cls: "s-pedkorekcyjna", zal: "tba" },
-  { name: "Psychologia kliniczna — wykład", form: "wykład", hrs: "", ects: "", lect: "dr E. Michałowska", cls: "s-psychklin", zal: "tba" },
+  { name: "Pedagogika korekcyjna i zaawansowana praca z uczniem ze specjalnymi potrzebami — ćwiczenia", form: "ćwiczenia", hrs: "18 godz.", ects: "2 ECTS · ZzO", lect: "mgr D. Dziaduś · mgr M. Ochnio (gr. II)", cls: "s-pedkorekcyjna", zal: "praca", zalText: "Karty pracy",
+    zalDet: `Zaliczenie na podstawie pracy na kartach pracy podczas ćwiczeń (jak u tej samej prowadzącej na Diagnozie).` },
+  { name: "Psychologia kliniczna — wykład", form: "wykład", hrs: "", ects: "", lect: "dr E. Michałowska", cls: "s-psychklin", zal: "praca", zalText: "Praca do napisania",
+    zalDet: `Zaliczenie na podstawie pracy pisemnej (do napisania) — szczegóły wg wytycznych prowadzącej.` },
   { name: "Psychologia kliniczna — ćwiczenia", form: "ćwiczenia", hrs: "", ects: "", lect: "mgr H. Ptasińska", cls: "s-psychklin", zal: "tba" },
   { name: "Wsparcie rodzin dziecka z SPE — wykład", form: "wykład", hrs: "", ects: "", lect: "dr H. Pietrzak", cls: "s-wsparcie", zal: "test", zalText: "Kolokwium",
     zalDet: `Zaliczenie z oceną — <b>kolokwium zaliczeniowe</b>: warunek to ≥60% możliwych punktów + obecność zgodnie z Regulaminem.<br><b>Skala:</b> 3,0 = 60–69% · 3,5 = 70–74% · 4,0 = 75–84% · 4,5 = 85–89% · 5,0 = 90–100%` },
   { name: "Wsparcie rodzin dziecka z SPE — ćwiczenia", form: "ćwiczenia", hrs: "", ects: "", lect: "mgr K. Bulak", cls: "s-wsparcie", zal: "praca", zalText: "Plan wsparcia",
     zalDet: `<b>Praca indywidualna:</b> plan wsparcia rodziny wychowującej dziecko ze SPE na podstawie opisu przypadku od prowadzącego.<br><b>Punktacja (100 pkt):</b> analiza sytuacji rodziny 20 · cele wsparcia 20 · dobór działań (pedagogiczne/psychoedukacyjne/środowiskowe) 25 · instytucje i specjaliści 10 · monitorowanie i ewaluacja 15 · poprawność i forma 10.<br>Punkty → procenty → oceny wg skali jak przy wykładzie (≥60% = 3,0).` },
-  { name: "Teoretyczne podstawy pracy opiekuńczo-wychowawczej z terapią pedagogiczną — ćwiczenia", form: "ćwiczenia", hrs: "", ects: "", lect: "mgr K. Pachucka", cls: "s-teorpodstawy", zal: "tba" },
+  { name: "Teoretyczne podstawy pracy opiekuńczo-wychowawczej z terapią pedagogiczną — ćwiczenia", form: "ćwiczenia", hrs: "", ects: "", lect: "mgr K. Pachucka", cls: "s-teorpodstawy", zal: "praca", zalText: "Praca w grupach",
+    zalDet: `Zaliczenie na podstawie pracy w grupach podczas ćwiczeń.` },
   { name: "Lektorat", form: "lektorat", hrs: "18 godz.", ects: "2 ECTS · E", lect: "mgr J. Karaszewska", cls: "s-lektorat", zal: "egzamin", zalText: "Egzamin",
     zalNote: "Marek — zaliczone",
     zalDet: `Test + pytania otwarte · <b>dokładny format do potwierdzenia</b>` },
