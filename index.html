@@ -592,7 +592,7 @@
     <h2 class="panel-title">Zmiany w planie</h2>
     <div class="chg-stamp">
       <span class="ver">Wersja ujednolicona</span>
-      <span>Aktualizacja: <b>12.12.2026</b> — aula A przy Wsparciu SPE ćw. (ndz); oznaczenie przedmiotów poza planem.</span>
+      <span>Aktualizacja: <b>12.12.2026</b> — aula A przy Wsparciu SPE ćw. (ndz); zaliczenie Psychologii klinicznej — ćwiczenia.</span>
     </div>
     <div class="changes">
       <div class="chg-group">
@@ -601,6 +601,7 @@
           <li><b>Wsparcie rodzin SPE — ćwiczenia</b> (niedziela 9.45, zj. VI–IX): wg zaktualizowanego planu zajęcia odbywają się w <b>auli A</b>.</li>
           <li><b>Zaliczenia:</b> <b>Zaawansowana diagnoza trudności — ćwiczenia</b> — przedmiot zakończony i <b>zaliczony</b>: wiersz wyciszony, przy formie zaliczenia zielony znacznik <b>„Zaliczone"</b> (przedmiot nie występuje już w planie — w nowej wersji te sloty to Teoretyczne podstawy — ćwiczenia).</li>
           <li><b>Zaliczenia:</b> <b>Projektowanie i ewaluacja IPTE — ćwiczenia</b> — przedmiot był w starym planie na zj. VI–IX, ale zniknął z nowego <b>zanim się rozpoczął</b> (zastąpiony ćwiczeniami Wsparcia SPE): wiersz wyciszony z oznaczeniem <b>„nie odbędzie się"</b>.</li>
+          <li><b>Zaliczenia:</b> <b>Psychologia kliniczna — ćwiczenia</b> (mgr H. Ptasińska) — forma ustalona: <b>praca do napisania</b> (skrócona, o ile się da, ale z opisem konkretnego przypadku), do oddania <b>wydrukowana na przedostatnim zjeździe</b> (zjazd VIII — 16–17.01.2027).</li>
           <li><b>Bez zmian:</b> cała pozostała siatka zjazdów VI–IX zgodna z nową wersją planu; sesja egzaminacyjna 06–07.02.2027 potwierdzona.</li>
         </ul>
       </div>
@@ -988,7 +989,8 @@ const SUBJECTS = [
     zalDet: `Zaliczenie na podstawie pracy na kartach pracy podczas ćwiczeń (jak u tej samej prowadzącej na Diagnozie).` },
   { name: "Psychologia kliniczna — wykład", form: "wykład", hrs: "", ects: "", lect: "dr E. Michałowska", cls: "s-psychklin", zal: "praca", zalText: "Praca do napisania",
     zalDet: `Zaliczenie na podstawie pracy pisemnej (do napisania) — szczegóły wg wytycznych prowadzącej.` },
-  { name: "Psychologia kliniczna — ćwiczenia", form: "ćwiczenia", hrs: "", ects: "", lect: "mgr H. Ptasińska", cls: "s-psychklin", zal: "tba" },
+  { name: "Psychologia kliniczna — ćwiczenia", form: "ćwiczenia", hrs: "", ects: "", lect: "mgr H. Ptasińska", cls: "s-psychklin", zal: "praca", zalText: "Praca do napisania",
+    zalDet: `Praca pisemna — skrócona, o ile się da, ale z opisem konkretnego przypadku.<br><b>Oddanie:</b> wydrukowana, na przedostatnim zjeździe (zjazd VIII — 16–17.01.2027).` },
   { name: "Wsparcie rodzin dziecka z SPE — wykład", form: "wykład", hrs: "", ects: "", lect: "dr M. Markowska · dr H. Pietrzak", cls: "s-wsparcie", zal: "test", zalText: "Kolokwium",
     zalDet: `Zaliczenie z oceną — <b>kolokwium zaliczeniowe</b>: warunek to ≥60% możliwych punktów + obecność zgodnie z Regulaminem.<br><b>Skala:</b> 3,0 = 60–69% · 3,5 = 70–74% · 4,0 = 75–84% · 4,5 = 85–89% · 5,0 = 90–100%` },
   { name: "Wsparcie rodzin dziecka z SPE — ćwiczenia", form: "ćwiczenia", hrs: "", ects: "", lect: "mgr K. Bulak", cls: "s-wsparcie", zal: "praca", zalText: "Plan wsparcia",
