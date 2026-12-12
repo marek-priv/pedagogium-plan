@@ -292,6 +292,7 @@
   .zchip-test { background: #e0f2fe; color: #075985; border: 1px solid #7dd3fc; }
   .zchip-ok { background: #d1fae5; color: #047857; border: 1px solid #6ee7b7; }
   .row-done { opacity: 0.6; }
+  .zchip-cancelled { background: #f1f5f9; color: #475569; border: 1px solid #cbd5e1; font-weight: 600; }
   .zal-det { margin-top: 6px; font-size: 11px; color: var(--ink-soft); line-height: 1.45; }
   .zal-det b { color: var(--ink); }
   .zal-det a { color: var(--navy-soft); font-weight: 600; text-decoration: none; }
@@ -599,6 +600,7 @@
         <ul>
           <li><b>Wsparcie rodzin SPE — ćwiczenia</b> (niedziela 9.45, zj. VI–IX): wg zaktualizowanego planu zajęcia odbywają się w <b>auli A</b>.</li>
           <li><b>Zaliczenia:</b> <b>Zaawansowana diagnoza trudności — ćwiczenia</b> — przedmiot zakończony i <b>zaliczony</b>: wiersz wyciszony, przy formie zaliczenia zielony znacznik <b>„Zaliczone"</b> (przedmiot nie występuje już w planie — w nowej wersji te sloty to Teoretyczne podstawy — ćwiczenia).</li>
+          <li><b>Zaliczenia:</b> <b>Projektowanie i ewaluacja IPTE — ćwiczenia</b> — przedmiot był w starym planie na zj. VI–IX, ale zniknął z nowego <b>zanim się rozpoczął</b> (zastąpiony ćwiczeniami Wsparcia SPE): wiersz wyciszony z oznaczeniem <b>„nie odbędzie się"</b>.</li>
           <li><b>Bez zmian:</b> cała pozostała siatka zjazdów VI–IX zgodna z nową wersją planu; sesja egzaminacyjna 06–07.02.2027 potwierdzona.</li>
         </ul>
       </div>
@@ -971,6 +973,7 @@ const SUBJECTS = [
   { name: "Metodyka pracy opiekuńczo-wychowawczej z dzieckiem i rodziną — ćwiczenia", form: "ćwiczenia", hrs: "18 godz.", ects: "2 ECTS · ZzO", lect: "mgr K. Pachucka", cls: "s-metodyka", zal: "praca", zalText: "Praca w grupach",
     zalDet: `Zaliczenie na podstawie pracy w grupach podczas ćwiczeń.` },
   { name: "Projektowanie i ewaluacja indywidualnych programów terapeutyczno-edukacyjnych — wykład", form: "wykład", hrs: "10 godz.", ects: "1 ECTS · E", lect: "dr M. Markowska", cls: "s-projektowanie", zal: "tba" },
+  { name: "Projektowanie i ewaluacja indywidualnych programów terapeutyczno-edukacyjnych — ćwiczenia", form: "ćwiczenia", hrs: "18 godz.", ects: "2 ECTS · ZzO", lect: "mgr K. Bulak", cls: "s-projektowanie", zal: "tba", cancelled: true },
   { name: "Teoretyczne podstawy pracy opiekuńczo-wychowawczej z terapią pedagogiczną — wykład", form: "wykład", hrs: "10 godz.", ects: "1 ECTS · E", lect: "dr G. Kmiecik", cls: "s-teorpodstawy", zal: "tba" },
   { name: "Seminarium dyplomowe", form: "konwersatorium", hrs: "18 godz.", ects: "4 ECTS · E", lect: "dr hab. M. Gejdos · dr hab. L. Ploch", cls: "s-seminarium", zal: "tba",
     zalDet: `W planie ujęto <b>jedno spotkanie z każdym promotorem</b> — pozostałe terminy do uzgodnienia z promotorem.` },
@@ -1118,15 +1121,17 @@ buildZaliczenia();
 
 function buildZaliczenia() {
   const rows = SUBJECTS.map((s, i) => `
-    <tr${s.done ? ' class="row-done"' : ""}>
+    <tr${(s.done || s.cancelled) ? ' class="row-done"' : ""}>
       <td class="num-col">${i + 1}</td>
       <td class="c-subj"><div class="subj ${s.cls}">${esc(s.name)}</div></td>
       <td class="c-form"><span class="fchip ${FORM_CLASS[s.form]}">${FORM_LABEL[s.form]}</span></td>
       <td class="hrs-col c-hrs">${s.hrs} · ${s.ects}</td>
       <td class="c-lect" data-label="Prowadzący"><span class="lect">${esc(s.lect)}</span></td>
-      <td class="c-zal" data-label="Forma zaliczenia">${s.zal !== "tba"
-        ? `<span class="zchip zchip-${s.zal}">${esc(s.zalText)}</span>`
-        : `<span class="zchip zchip-tba">Do ustalenia</span>`}${s.zalNote ? ` <span class="zchip zchip-ok">${esc(s.zalNote)}</span>` : ""}${s.zalDet ? `<div class="zal-det">${s.zalDet}</div>` : ""}${s.zalDoc ? `<div class="zal-det"><b>Szczegółowe wytyczne:</b> <a class="zal-link" data-doc="${s.zalDoc}">link</a></div>` : ""}</td>
+      <td class="c-zal" data-label="Forma zaliczenia">${s.cancelled
+        ? `<span class="zchip zchip-cancelled" title="Przedmiot usunięty z planu przed rozpoczęciem — zastąpiony ćwiczeniami Wsparcia rodzin SPE">nie odbędzie się</span>`
+        : s.zal !== "tba"
+          ? `<span class="zchip zchip-${s.zal}">${esc(s.zalText)}</span>`
+          : `<span class="zchip zchip-tba">Do ustalenia</span>`}${!s.cancelled && s.zalNote ? ` <span class="zchip zchip-ok">${esc(s.zalNote)}</span>` : ""}${!s.cancelled && s.zalDet ? `<div class="zal-det">${s.zalDet}</div>` : ""}${!s.cancelled && s.zalDoc ? `<div class="zal-det"><b>Szczegółowe wytyczne:</b> <a class="zal-link" data-doc="${s.zalDoc}">link</a></div>` : ""}</td>
     </tr>`).join("");
   document.getElementById("tbl-zaliczenia").innerHTML = `
     <thead><tr>
