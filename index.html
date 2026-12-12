@@ -291,8 +291,7 @@
   .zchip-egzamin { background: #ede9fe; color: #5b21b6; border: 1px solid #c4b5fd; }
   .zchip-test { background: #e0f2fe; color: #075985; border: 1px solid #7dd3fc; }
   .zchip-ok { background: #d1fae5; color: #047857; border: 1px solid #6ee7b7; }
-  .zchip-offplan { background: #fee2e2; color: #b91c1c; border: 1px solid #fca5a5; font-weight: 700; }
-  .row-offplan { opacity: 0.45; }
+  .row-done { opacity: 0.6; }
   .zal-det { margin-top: 6px; font-size: 11px; color: var(--ink-soft); line-height: 1.45; }
   .zal-det b { color: var(--ink); }
   .zal-det a { color: var(--navy-soft); font-weight: 600; text-decoration: none; }
@@ -599,7 +598,7 @@
         <h3><span class="cbadge" style="background:#be185d"></span>Aktualizacja — 12.12.2026</h3>
         <ul>
           <li><b>Wsparcie rodzin SPE — ćwiczenia</b> (niedziela 9.45, zj. VI–IX): wg zaktualizowanego planu zajęcia odbywają się w <b>auli A</b>.</li>
-          <li><b>Zaliczenia:</b> przedmioty niewystępujące w aktualnym planie zajęć są teraz <b>wyciszone (półprzezroczyste)</b> z czerwonym znacznikiem <b>„❓ poza planem"</b> w kolumnie Forma zaliczenia — obecnie dotyczy to <b>Zaawansowanej diagnozy trudności — ćwiczenia</b> (w nowym planie ćwiczenia zastąpione Teoretycznymi podstawami).</li>
+          <li><b>Zaliczenia:</b> <b>Zaawansowana diagnoza trudności — ćwiczenia</b> — przedmiot zakończony i <b>zaliczony</b>: wiersz wyciszony, przy formie zaliczenia zielony znacznik <b>„Zaliczone"</b> (przedmiot nie występuje już w planie — w nowej wersji te sloty to Teoretyczne podstawy — ćwiczenia).</li>
           <li><b>Bez zmian:</b> cała pozostała siatka zjazdów VI–IX zgodna z nową wersją planu; sesja egzaminacyjna 06–07.02.2027 potwierdzona.</li>
         </ul>
       </div>
@@ -978,7 +977,7 @@ const SUBJECTS = [
   { name: "Prawodawstwo opiekuńcze — wykład", form: "wykład", hrs: "18 godz.", ects: "2 ECTS · ZzO", lect: "dr P. Kulik", cls: "s-prawne", zal: "praca", zalText: "Praca pisemna", zalDoc: "prawne",
     zalDet: `<b>Temat:</b> studium przypadku osoby z problemami w uczeniu się — opis problemu oraz propozycja terapii pedagogicznej.<br><b>Objętość:</b> 3–5 stron · <b>Termin:</b> do 15.01.2027<br><b>Wysyłka:</b> <a href="mailto:p.kulik@pedagogium.pl">p.kulik@pedagogium.pl</a><br><b>Podpis:</b> odręczny (skan) lub elektroniczny` },
   { name: "Zaawansowana diagnoza trudności w uczeniu się i rozwoju — wykład", form: "wykład", hrs: "10 godz.", ects: "1 ECTS · E", lect: "dr G. Kmiecik", cls: "s-diagnoza", zal: "tba" },
-  { name: "Zaawansowana diagnoza trudności w uczeniu się i rozwoju — ćwiczenia", form: "ćwiczenia", hrs: "18 godz.", ects: "2 ECTS · ZzO", lect: "mgr M. Ochnio", cls: "s-diagnoza", zal: "praca", zalText: "Karty pracy", offPlan: true,
+  { name: "Zaawansowana diagnoza trudności w uczeniu się i rozwoju — ćwiczenia", form: "ćwiczenia", hrs: "18 godz.", ects: "2 ECTS · ZzO", lect: "mgr M. Ochnio", cls: "s-diagnoza", zal: "praca", zalText: "Karty pracy", zalNote: "Zaliczone", done: true,
     zalDet: `Zaliczenie na podstawie pracy w grupach na kartach pracy podczas ćwiczeń.` },
   { name: "Pedagogika korekcyjna i zaawansowana praca z uczniem ze specjalnymi potrzebami — wykład", form: "wykład", hrs: "18 godz.", ects: "2 ECTS · E", lect: "dr hab. M. Dycht", cls: "s-pedkorekcyjna", zal: "test", zalText: "Test",
     zalDet: `<b>Termin:</b> 30.01.2027 · <b>forma:</b> test — 20 pytań testowych przez MS Teams (link, bez logowania) · <b>czas:</b> 1.5 h` },
@@ -1119,17 +1118,15 @@ buildZaliczenia();
 
 function buildZaliczenia() {
   const rows = SUBJECTS.map((s, i) => `
-    <tr${s.offPlan ? ' class="row-offplan"' : ""}>
+    <tr${s.done ? ' class="row-done"' : ""}>
       <td class="num-col">${i + 1}</td>
       <td class="c-subj"><div class="subj ${s.cls}">${esc(s.name)}</div></td>
       <td class="c-form"><span class="fchip ${FORM_CLASS[s.form]}">${FORM_LABEL[s.form]}</span></td>
       <td class="hrs-col c-hrs">${s.hrs} · ${s.ects}</td>
       <td class="c-lect" data-label="Prowadzący"><span class="lect">${esc(s.lect)}</span></td>
-      <td class="c-zal" data-label="Forma zaliczenia">${s.offPlan
-        ? `<span class="zchip zchip-offplan" title="Przedmiot nie występuje w aktualnym planie zajęć">❓ poza planem</span>`
-        : s.zal !== "tba"
-          ? `<span class="zchip zchip-${s.zal}">${esc(s.zalText)}</span>`
-          : `<span class="zchip zchip-tba">Do ustalenia</span>`}${!s.offPlan && s.zalNote ? ` <span class="zchip zchip-ok">${esc(s.zalNote)}</span>` : ""}${!s.offPlan && s.zalDet ? `<div class="zal-det">${s.zalDet}</div>` : ""}${!s.offPlan && s.zalDoc ? `<div class="zal-det"><b>Szczegółowe wytyczne:</b> <a class="zal-link" data-doc="${s.zalDoc}">link</a></div>` : ""}</td>
+      <td class="c-zal" data-label="Forma zaliczenia">${s.zal !== "tba"
+        ? `<span class="zchip zchip-${s.zal}">${esc(s.zalText)}</span>`
+        : `<span class="zchip zchip-tba">Do ustalenia</span>`}${s.zalNote ? ` <span class="zchip zchip-ok">${esc(s.zalNote)}</span>` : ""}${s.zalDet ? `<div class="zal-det">${s.zalDet}</div>` : ""}${s.zalDoc ? `<div class="zal-det"><b>Szczegółowe wytyczne:</b> <a class="zal-link" data-doc="${s.zalDoc}">link</a></div>` : ""}</td>
     </tr>`).join("");
   document.getElementById("tbl-zaliczenia").innerHTML = `
     <thead><tr>
