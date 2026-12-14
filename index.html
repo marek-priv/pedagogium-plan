@@ -592,9 +592,16 @@
     <h2 class="panel-title">Zmiany w planie</h2>
     <div class="chg-stamp">
       <span class="ver">Wersja ujednolicona</span>
-      <span>Aktualizacja: <b>12.12.2026</b> — aula A przy Wsparciu SPE ćw. (ndz); zaliczenie Psychologii klinicznej — ćwiczenia.</span>
+      <span>Aktualizacja: <b>14.12.2026</b> — zjazd VI jako przeszły; Metodyka opiekuńczo-wychowawcza ćw. — zaliczone (grupa Marka).</span>
     </div>
     <div class="changes">
+      <div class="chg-group">
+        <h3><span class="cbadge" style="background:#047857"></span>Aktualizacja — 14.12.2026</h3>
+        <ul>
+          <li><b>Zjazd VI</b> (12–13.12) oznaczony jako przeszły — kolumna zwinięta i wyciszona jak zjazdy I–V.</li>
+          <li><b>Zaliczenia:</b> <b>Metodyka pracy opiekuńczo-wychowawczej — ćwiczenia</b> (mgr K. Pachucka) — <b>zaliczone</b> dla grupy Marka: wiersz wyciszony, przy formie zaliczenia zielony znacznik <b>„Zaliczone (grupa Marka)"</b>.</li>
+        </ul>
+      </div>
       <div class="chg-group">
         <h3><span class="cbadge" style="background:#be185d"></span>Aktualizacja — 12.12.2026</h3>
         <ul>
@@ -868,7 +875,7 @@ const ZJAZDY = [
 const SESJA = "06–07.02.2027";
 
 /* zjazdy już odbyte — wszystkie karty w tych kolumnach są wyciszone */
-const PAST_ZJ = new Set([1, 2, 3, 4, 5]);
+const PAST_ZJ = new Set([1, 2, 3, 4, 5, 6]);
 /* sobotnie części odbytych zjazdów — niedzielna część pozostaje aktywna */
 const PAST_SOB_ZJ = new Set([]);
 /* niedzielne zjazdy przeniesione do trybu online (zamiast sali 11) */
@@ -971,7 +978,7 @@ const SUBJECTS = [
   { name: "Socjologia edukacji — Konwersatorium I", form: "konwersatorium", hrs: "18 godz.", ects: "2 ECTS · ZzO", lect: "dr hab. I. Białecki", cls: "s-socjologia", zal: "tba" },
   { name: "Filozoficzno-etyczny wymiar we współczesnym świecie — Konwersatorium II", form: "konwersatorium", hrs: "18 godz.", ects: "2 ECTS · ZzO", lect: "ks. dr hab. M. Michalski", cls: "s-filozofia", zal: "tba" },
   { name: "Metodyka pracy opiekuńczo-wychowawczej z dzieckiem i rodziną — wykład", form: "wykład", hrs: "10 godz.", ects: "1 ECTS · ZzO", lect: "dr G. Kmiecik", cls: "s-metodyka", zal: "tba" },
-  { name: "Metodyka pracy opiekuńczo-wychowawczej z dzieckiem i rodziną — ćwiczenia", form: "ćwiczenia", hrs: "18 godz.", ects: "2 ECTS · ZzO", lect: "mgr K. Pachucka", cls: "s-metodyka", zal: "praca", zalText: "Praca w grupach",
+  { name: "Metodyka pracy opiekuńczo-wychowawczej z dzieckiem i rodziną — ćwiczenia", form: "ćwiczenia", hrs: "18 godz.", ects: "2 ECTS · ZzO", lect: "mgr K. Pachucka", cls: "s-metodyka", zal: "praca", zalText: "Praca w grupach", zalNote: "Zaliczone (grupa Marka)", done: true,
     zalDet: `Zaliczenie na podstawie pracy w grupach podczas ćwiczeń.` },
   { name: "Projektowanie i ewaluacja indywidualnych programów terapeutyczno-edukacyjnych — wykład", form: "wykład", hrs: "10 godz.", ects: "1 ECTS · E", lect: "dr M. Markowska", cls: "s-projektowanie", zal: "tba" },
   { name: "Projektowanie i ewaluacja indywidualnych programów terapeutyczno-edukacyjnych — ćwiczenia", form: "ćwiczenia", hrs: "18 godz.", ects: "2 ECTS · ZzO", lect: "mgr K. Bulak", cls: "s-projektowanie", zal: "tba", cancelled: true },
